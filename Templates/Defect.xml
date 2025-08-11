@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WorkItemType name="Bug" reportable="dimension">
+  <FIELDS>
+    <FIELD name="Defect Title" refname="System.Title" type="String" reportable="text">
+      <HELPTEXT>Brief description of the bug</HELPTEXT>
+    </FIELD>
+    <FIELD name="Defect Test Repro Steps" refname="Microsoft.VSTS.TCM" type="HTML" />
+    <FIELD name="Defect Repro Steps" refname="Microsoft.VSTS.TCM.ReproSteps" type="HTML" />
+    <FIELD name="Defect State" refname="System.State" type="String" reportable="dimension">
+      <ALLOWEDVALUES>
+        <LISTITEM value="New" />
+        <LISTITEM value="Active" />
+        <LISTITEM value="Resolved" />
+        <LISTITEM value="Closed" />
+      </ALLOWEDVALUES>
+    </FIELD>
+  </FIELDS>
+
+  <WORKFLOW>
+    <STATES>
+      <STATE value="New" />
+      <STATE value="Active" />
+      <STATE value="Resolved" />
+      <STATE value="Closed" />
+    </STATES>
+    <TRANSITIONS>
+      <TRANSITION from="New" to="Active" />
+      <TRANSITION from="Active" to="Resolved" />
+      <TRANSITION from="Resolved" to="Closed" />
+    </TRANSITIONS>
+  </WORKFLOW>
+
+  <!-- FORM layout for Visual Studio or on-prem client -->
+  <FORM>
+    <Layout>
+      <Page Label="Details">
+        <Section Label="Identification">
+          <Column PercentWidth="100">
+            <Control FieldName="System.Title" Type="FieldControl" Label="Title:" />
+            <Control FieldName="System.State" Type="FieldControl" Label="State:" />
+          </Column>
+        </Section>
+        <Section Label="Reproduction">
+          <Column PercentWidth="100">
+            <Control FieldName="Microsoft.VSTS.TCM.ReproSteps" Type="FieldControl" Label="Repro Steps:" />
+          </Column>
+        </Section>
+      </Page>
+    </Layout>
+  </FORM>
+
+  <!-- WEB layout for Azure DevOps web portal -->
+  <WEBLAYOUT>
+    <Tab Label="Details" Id="details">
+      <Group Label="Identification">
+        <Control FieldName="System.Title" Type="FieldControl" Label="Title" />
+        <Control FieldName="System.State" Type="FieldControl" Label="State" />
+      </Group>
+      <Group Label="Reproduction" ColumnSpan="2">
+        <Control FieldName="Microsoft.VSTS.TCM.ReproSteps" Type="HtmlFieldControl" Label="Repro Steps" />
+      </Group>
+    </Tab>
+  </WEBLAYOUT>
+
+</WorkItemType>

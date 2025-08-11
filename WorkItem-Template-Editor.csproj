@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>WorkItem_Template_Editor</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>page_template_icon_155045.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\add.png" />
+    <None Remove="Resources\addAbove.png" />
+    <None Remove="Resources\addBelow.png" />
+    <None Remove="Resources\remove.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="page_template_icon_155045.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\add.png" />
+    <Resource Include="Resources\addAbove.png" />
+    <Resource Include="Resources\addBelow.png" />
+    <Resource Include="Resources\remove.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Templates\Defect.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Templates\Bug.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
